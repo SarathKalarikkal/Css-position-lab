@@ -21,8 +21,11 @@ const generateCSS = (state: any) => {
       box.horizontalAnchor === "left" ? `left: ${box.left}px;` : `right: ${box.right}px;`;
     const vertical =
       box.verticalAnchor === "top" ? `top: ${box.top}px;` : `bottom: ${box.bottom}px;`;
+    
+    // Convert box name to valid CSS class name (lowercase, replace spaces with hyphens)
+    const className = box.name.toLowerCase().replace(/\s+/g, '-');
 
-    css += `.${box.id} {
+    css += `.${className} {
   position: ${box.position};
   ${horizontal}
   ${vertical}
