@@ -1,23 +1,23 @@
 const Documentation = () => {
   return (
-    <div className="h-[calc(100vh-180px)] bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
-      <div className="h-full overflow-y-auto p-8 md:p-12">
+    <div className="h-[calc(100vh-140px)] sm:h-[calc(100vh-160px)] md:h-[calc(100vh-180px)] bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+      <div className="h-full overflow-y-auto p-4 sm:p-6 md:p-8 lg:p-12">
         <div className="max-w-4xl mx-auto">{/* Header */}
-          <div className="mb-12">
-            <h1 className="text-3xl font-bold text-slate-900 mb-3">
+          <div className="mb-8 sm:mb-12">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 sm:mb-3">
               CSS Positioning Guide
             </h1>
-            <p className="text-slate-600 text-lg">
+            <p className="text-slate-600 text-sm sm:text-base md:text-lg">
               Master CSS positioning with this comprehensive guide. Learn how different position values work and when to use them.
             </p>
           </div>
 
           {/* Static */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               position: static
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <p className="text-slate-700 leading-relaxed">
                 The default positioning for all elements. Elements flow naturally in the document according to the normal document flow.
               </p>
@@ -54,11 +54,11 @@ const Documentation = () => {
           </section>
 
           {/* Relative */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               position: relative
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <p className="text-slate-700 leading-relaxed">
                 Positions the element relative to its normal position. The element still occupies space in the document flow.
               </p>
@@ -101,11 +101,11 @@ const Documentation = () => {
           </section>
 
           {/* Absolute */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               position: absolute
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <p className="text-slate-700 leading-relaxed">
                 Removes the element from the normal document flow. Positioned relative to its nearest positioned ancestor (not static).
               </p>
@@ -156,11 +156,11 @@ const Documentation = () => {
           </section>
 
           {/* Fixed */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               position: fixed
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <p className="text-slate-700 leading-relaxed">
                 Removes the element from the document flow and positions it relative to the viewport. Stays in place when scrolling.
               </p>
@@ -210,11 +210,11 @@ const Documentation = () => {
           </section>
 
           {/* Sticky */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               position: sticky
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <p className="text-slate-700 leading-relaxed">
                 A hybrid of relative and fixed positioning. Acts like relative until a scroll threshold is met, then becomes fixed.
               </p>
@@ -258,11 +258,11 @@ const Documentation = () => {
           </section>
 
           {/* Z-Index */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               z-index Property
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <p className="text-slate-700 leading-relaxed">
                 Controls the stacking order of positioned elements. Higher values appear on top of lower values.
               </p>
@@ -304,50 +304,50 @@ const Documentation = () => {
           </section>
 
           {/* Quick Reference */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               Quick Reference Table
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse">
+            <div className="overflow-x-auto -mx-4 sm:mx-0">
+              <table className="w-full border-collapse min-w-[600px]">
                 <thead>
                   <tr className="bg-slate-900 text-white">
-                    <th className="px-4 py-3 text-left text-sm font-semibold">Position</th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold">Document Flow</th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold">Positioned Relative To</th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold">Scrolls?</th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-semibold">Position</th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-semibold">Document Flow</th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-semibold">Positioned Relative To</th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-semibold">Scrolls?</th>
                   </tr>
                 </thead>
-                <tbody className="text-sm">
+                <tbody className="text-xs sm:text-sm">
                   <tr className="border-b border-slate-200">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">static</td>
-                    <td className="px-4 py-3 text-slate-700">In flow</td>
-                    <td className="px-4 py-3 text-slate-700">N/A</td>
-                    <td className="px-4 py-3 text-slate-700">Yes</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 font-mono font-semibold text-slate-900">static</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">In flow</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">N/A</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Yes</td>
                   </tr>
                   <tr className="border-b border-slate-200 bg-slate-50">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">relative</td>
-                    <td className="px-4 py-3 text-slate-700">In flow</td>
-                    <td className="px-4 py-3 text-slate-700">Itself</td>
-                    <td className="px-4 py-3 text-slate-700">Yes</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 font-mono font-semibold text-slate-900">relative</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">In flow</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Itself</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Yes</td>
                   </tr>
                   <tr className="border-b border-slate-200">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">absolute</td>
-                    <td className="px-4 py-3 text-slate-700">Out of flow</td>
-                    <td className="px-4 py-3 text-slate-700">Nearest positioned ancestor</td>
-                    <td className="px-4 py-3 text-slate-700">Yes</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 font-mono font-semibold text-slate-900">absolute</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Out of flow</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Nearest positioned ancestor</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Yes</td>
                   </tr>
                   <tr className="border-b border-slate-200 bg-slate-50">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">fixed</td>
-                    <td className="px-4 py-3 text-slate-700">Out of flow</td>
-                    <td className="px-4 py-3 text-slate-700">Viewport</td>
-                    <td className="px-4 py-3 text-slate-700">No</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 font-mono font-semibold text-slate-900">fixed</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Out of flow</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Viewport</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">No</td>
                   </tr>
                   <tr className="bg-slate-50">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">sticky</td>
-                    <td className="px-4 py-3 text-slate-700">In flow</td>
-                    <td className="px-4 py-3 text-slate-700">Nearest scrolling ancestor</td>
-                    <td className="px-4 py-3 text-slate-700">Hybrid</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 font-mono font-semibold text-slate-900">sticky</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">In flow</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Nearest scrolling ancestor</td>
+                    <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-700">Hybrid</td>
                   </tr>
                 </tbody>
               </table>
@@ -355,11 +355,11 @@ const Documentation = () => {
           </section>
 
           {/* Best Practices */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 sm:mb-4 pb-2 border-b border-slate-200">
               Best Practices
             </h2>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-5">
                 <h3 className="font-semibold text-slate-900 mb-2 text-sm">Positioning Context</h3>
                 <p className="text-slate-700 text-sm leading-relaxed">

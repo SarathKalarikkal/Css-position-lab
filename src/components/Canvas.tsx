@@ -31,10 +31,10 @@ const Canvas: React.FC<CanvasProps> = ({ state }) => {
   };
 
   return (
-    <div className="w-full h-full rounded-lg bg-slate-50 flex items-center justify-center overflow-hidden relative border border-slate-200">
+    <div className="w-full h-full rounded-lg bg-slate-50 flex items-center justify-center overflow-auto relative border border-slate-200">
       {/* Grid Background */}
       <div 
-        className="absolute inset-0 opacity-40" 
+        className="absolute inset-0 opacity-40 pointer-events-none" 
         style={{
           backgroundImage: `
             linear-gradient(to right, #e2e8f0 1px, transparent 1px),
@@ -45,9 +45,9 @@ const Canvas: React.FC<CanvasProps> = ({ state }) => {
       />
       
       {/* Origin Indicator */}
-      <div className="absolute top-4 left-4 flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg shadow-sm border border-slate-200 z-10">
-        <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-        <span className="text-xs font-medium text-slate-600">Origin (0,0)</span>
+      <div className="absolute top-2 left-2 sm:top-4 sm:left-4 flex items-center gap-1 sm:gap-2 bg-white px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg shadow-sm border border-slate-200 z-10">
+        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-red-500 rounded-full"></div>
+        <span className="text-[10px] sm:text-xs font-medium text-slate-600">Origin (0,0)</span>
       </div>
 
       {/* Parent Container */}
@@ -62,7 +62,7 @@ const Canvas: React.FC<CanvasProps> = ({ state }) => {
         }}
       >
         {/* Parent Label */}
-        <div className="absolute -top-7 left-0 bg-slate-900 text-white px-3 py-1 rounded-t-lg text-xs font-medium">
+        <div className="absolute -top-6 sm:-top-7 left-0 bg-slate-900 text-white px-2 py-0.5 sm:px-3 sm:py-1 rounded-t-lg text-[10px] sm:text-xs font-medium">
           Parent ({state.parentPosition})
         </div>
 
@@ -78,9 +78,9 @@ const Canvas: React.FC<CanvasProps> = ({ state }) => {
             style={getBoxStyle(box)}
             onClick={() => state.setSelectedBoxId(box.id)}
           >
-            <div className="text-center px-2">
-              <div className="font-semibold text-sm">{box.name}</div>
-              <div className="text-xs opacity-90 mt-0.5">{box.position}</div>
+            <div className="text-center px-1 sm:px-2">
+              <div className="font-semibold text-xs sm:text-sm truncate max-w-[80px] sm:max-w-none">{box.name}</div>
+              <div className="text-[10px] sm:text-xs opacity-90 mt-0.5">{box.position}</div>
             </div>
           </div>
         ))}

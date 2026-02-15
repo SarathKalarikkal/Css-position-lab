@@ -6,10 +6,10 @@ const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="flex border-b border-slate-200">
+    <nav className="flex border-b border-slate-200 overflow-x-auto">
       <Link
         to="/"
-        className={`px-6 py-3 text-sm font-medium transition-colors relative ${
+        className={`px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-medium transition-colors relative whitespace-nowrap ${
           isActive("/")
             ? "text-slate-900"
             : "text-slate-600 hover:text-slate-900"
@@ -22,7 +22,7 @@ const Navigation = () => {
       </Link>
       <Link
         to="/docs"
-        className={`px-6 py-3 text-sm font-medium transition-colors relative ${
+        className={`px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-medium transition-colors relative whitespace-nowrap ${
           isActive("/docs")
             ? "text-slate-900"
             : "text-slate-600 hover:text-slate-900"

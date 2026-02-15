@@ -10,11 +10,11 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
 
   return (
     <div className="h-full bg-white rounded-lg shadow-sm border border-slate-200 flex flex-col">
-      <div className="px-5 py-4 border-b border-slate-200">
-        <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wide">Properties</h3>
+      <div className="px-3 sm:px-5 py-3 sm:py-4 border-b border-slate-200">
+        <h3 className="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wide">Properties</h3>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-5 space-y-6">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-5 space-y-4 sm:space-y-6">
         
         <div>
           <div className="flex items-center justify-between mb-4">
@@ -27,14 +27,14 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
               <select
                 value={state.parentPosition}
                 onChange={(e) => state.setParentPosition(e.target.value as PositionType)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
               >
                 <option value="static">static</option>
                 <option value="relative">relative</option>
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-2">
                   Top <span className="text-slate-400">{state.parentTop}px</span>
@@ -63,7 +63,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-2">
                   Width <span className="text-slate-400">{state.parentWidth}px</span>
@@ -101,9 +101,10 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
             <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Boxes</h4>
             <button
               onClick={state.addBox}
-              className="px-3 py-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 text-white rounded-md transition-colors"
+              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 text-white rounded-md transition-colors"
             >
-              + Add Box
+              <span className="hidden sm:inline">+ Add Box</span>
+              <span className="sm:hidden">+ Add</span>
             </button>
           </div>
 
@@ -111,7 +112,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
             {state.boxes.map((box: BoxState) => (
               <div
                 key={box.id}
-                className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all ${
+                className={`flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg cursor-pointer transition-all ${
                   state.selectedBoxId === box.id
                     ? "bg-slate-100 border border-slate-300"
                     : "bg-slate-50 border border-transparent hover:border-slate-200"
@@ -119,19 +120,19 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                 onClick={() => state.setSelectedBoxId(box.id)}
               >
                 <div
-                  className="w-4 h-4 rounded border border-slate-300"
+                  className="w-3 h-3 sm:w-4 sm:h-4 rounded border border-slate-300 flex-shrink-0"
                   style={{ backgroundColor: box.color }}
                 />
-                <span className="flex-1 text-sm font-medium text-slate-900">{box.name}</span>
+                <span className="flex-1 text-xs sm:text-sm font-medium text-slate-900 truncate">{box.name}</span>
                 {state.boxes.length > 1 && (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       state.removeBox(box.id);
                     }}
-                    className="text-slate-400 hover:text-slate-600 transition-colors"
+                    className="text-slate-400 hover:text-slate-600 transition-colors flex-shrink-0"
                   >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
@@ -146,18 +147,18 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
             <div className="border-t border-slate-200"></div>
             
             <div>
-              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
+              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 sm:mb-4">
                 {selectedBox.name} Properties
               </h4>
 
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-2">Name</label>
                   <input
                     type="text"
                     value={selectedBox.name}
                     onChange={(e) => state.updateBox(selectedBox.id, { name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
                   />
                 </div>
 
@@ -168,13 +169,13 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                       type="color"
                       value={selectedBox.color}
                       onChange={(e) => state.updateBox(selectedBox.id, { color: e.target.value })}
-                      className="w-12 h-10 rounded-lg cursor-pointer border border-slate-300"
+                      className="w-10 sm:w-12 h-8 sm:h-10 rounded-lg cursor-pointer border border-slate-300"
                     />
                     <input
                       type="text"
                       value={selectedBox.color}
                       onChange={(e) => state.updateBox(selectedBox.id, { color: e.target.value })}
-                      className="flex-1 px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                      className="flex-1 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -186,7 +187,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                     onChange={(e) =>
                       state.updateBox(selectedBox.id, { position: e.target.value as PositionType })
                     }
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
                   >
                     <option value="relative">relative</option>
                     <option value="absolute">absolute</option>
@@ -195,7 +196,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-2">
                       Width <span className="text-slate-400">{selectedBox.width}px</span>
@@ -224,7 +225,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-2">Horizontal</label>
                     <select
@@ -234,7 +235,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                           horizontalAnchor: e.target.value as "left" | "right",
                         })
                       }
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                      className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
                     >
                       <option value="left">left</option>
                       <option value="right">right</option>
@@ -250,7 +251,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ state }) => {
                           verticalAnchor: e.target.value as "top" | "bottom",
                         })
                       }
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                      className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
                     >
                       <option value="top">top</option>
                       <option value="bottom">bottom</option>
